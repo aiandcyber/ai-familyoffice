@@ -6,88 +6,100 @@
 <title>Group Intelligence — Concept Prototype</title>
 <style>
 :root{
-  --navy:#002837; --navy2:#04232f; --blue:#037db3; --sky:#8de0fe; --bg:#f4f6f7;
-  --card:#fff; --ink:#1d2a31; --muted:#6b7a82; --line:#e3e7ea;
+  --navy:#002837; --navy2:#04232f; --blue:#037db3; --sky:#8de0fe; --bg:#eef2f4;
+  --card:#fff; --ink:#14232b; --muted:#5f707a; --line:#dfe5e8;
   --neg:#c8413a; --pos:#1f8a5b; --amber:#d99a1e;
   --serif:"Playfair Display",Georgia,"Times New Roman",serif;
   --sans:Roboto,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
 }
+html{font-size:clamp(12px,0.75vw + 4px,18px);height:100%}
 *{box-sizing:border-box;margin:0}
-html,body{height:100%}
-body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:13px;overflow:hidden}
-/* ---------- top bar ---------- */
-.top{height:56px;background:var(--navy);color:#fff;display:flex;align-items:center;padding:0 18px;gap:22px}
-.brand{display:flex;align-items:center;gap:10px}
-.mark{width:28px;height:28px;border-radius:6px;background:linear-gradient(135deg,var(--blue),var(--sky));display:grid;place-items:center;font:700 14px var(--serif);color:var(--navy)}
-.brand h1{font:600 17px var(--serif);letter-spacing:.2px}
-.tabs{display:flex;gap:4px;height:100%}
-.tab{background:none;border:0;color:#b9cbd3;font:500 13px var(--sans);padding:0 14px;cursor:pointer;border-bottom:3px solid transparent;height:100%}
-.tab.on{color:#fff;border-bottom-color:var(--sky)}
-.meta{margin-left:auto;text-align:right;font-size:11px;color:#b9cbd3;line-height:1.35}
-.meta b{color:#fff;font-weight:500}
-/* ---------- layout ---------- */
-.view{height:calc(100vh - 56px);padding:12px;display:none;gap:12px}
-.view.on{display:grid}
-.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-height:0;min-width:0;display:flex;flex-direction:column}
-.card h3{font:600 11px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
-.card h3 small{font-weight:400;text-transform:none;letter-spacing:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:1rem;height:100%;overflow:hidden}
 .neg{color:var(--neg)} .pos{color:var(--pos)}
-/* cockpit */
-#v1{grid-template-columns:230px 1fr 1.35fr;grid-template-rows:auto 1fr auto}
+.top{height:3.9rem;background:var(--navy);color:#fff;display:flex;align-items:center;padding:0 1.3rem;gap:1.6rem}
+.brand{display:flex;align-items:center;gap:.7rem}
+.mark{width:2.1rem;height:2.1rem;border-radius:.45rem;background:linear-gradient(135deg,var(--blue),var(--sky));display:grid;place-items:center;font:700 1.1rem var(--serif);color:var(--navy)}
+.brand h1{font:600 1.35rem var(--serif)}
+.tabs{display:flex;height:100%}
+.tab{background:none;border:0;color:#b9cbd3;font:500 1.05rem var(--sans);padding:0 1.1rem;cursor:pointer;border-bottom:4px solid transparent;height:100%}
+.tab.on{color:#fff;border-bottom-color:var(--sky)}
+.meta{margin-left:auto;text-align:right;font-size:.8rem;color:#b9cbd3;line-height:1.4}
+.meta b{color:#fff;font-weight:500}
+.view{height:calc(100vh - 3.9rem);padding:.8rem;display:none;gap:.8rem}
+.view.on{display:grid}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.9rem 1rem;min-height:0;min-width:0;display:flex;flex-direction:column}
+.card h3{font:600 .8rem var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.55rem;display:flex;justify-content:space-between;align-items:baseline}
+.card h3 small{font-weight:400;text-transform:none;letter-spacing:0;font-size:.8rem}
+.fill{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-around}
+#v1{grid-template-columns:15rem 1fr 1.3fr;grid-template-rows:auto 1fr auto}
 #v1 .ctrl{grid-row:1/4}
-.kpis{grid-column:2/4;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;border-top:3px solid var(--blue)}
-.kpi .l{font-size:11px;color:var(--muted)}
-.kpi .v{font:600 24px var(--sans);margin-top:2px;font-variant-numeric:tabular-nums}
-.kpi .s{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.strip{grid-column:2/4;background:var(--navy);color:#e6f3f8;border-radius:8px;padding:10px 14px;display:flex;align-items:center;gap:14px;font-size:13px}
-.strip .pill{background:var(--sky);color:var(--navy);font-weight:600;font-size:11px;padding:3px 9px;border-radius:10px;white-space:nowrap}
-.strip .pill.alert{background:#ffd9d6;color:#8a1f19}
-/* controls */
-.seg{display:grid;gap:4px;margin-bottom:10px}
-.seg button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 9px;font:500 12px var(--sans);color:var(--ink);cursor:pointer}
+.kpis{grid-column:2/4;display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.7rem 1rem;border-left:5px solid var(--blue)}
+.kpi .l{font-size:.85rem;color:var(--muted)}
+.kpi .v{font:700 2rem var(--sans);font-variant-numeric:tabular-nums;line-height:1.2}
+.kpi .s{font-size:.8rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg{display:grid;gap:.35rem;margin-bottom:.9rem}
+.seg button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:.4rem;padding:.5rem .7rem;font:500 .95rem var(--sans);color:var(--ink);cursor:pointer}
 .seg button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-.sl{margin-bottom:7px}
-.sl label{display:flex;justify-content:space-between;font-size:12px}
+.sl{margin-bottom:.55rem}
+.sl label{display:flex;justify-content:space-between;font-size:.9rem}
 .sl b{font-variant-numeric:tabular-nums;color:var(--blue)}
-input[type=range]{width:100%;accent-color:var(--blue);height:18px}
-/* bars */
-.bar-row{display:grid;grid-template-columns:118px 1fr 58px;align-items:center;gap:8px;margin:5px 0;font-size:12px}
-.track{position:relative;height:14px;background:#eef1f3;border-radius:3px}
-.track i{position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#b6c0c6}
-.track span{position:absolute;top:0;height:14px;border-radius:3px}
-.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+input[type=range]{width:100%;accent-color:var(--blue);height:1.3rem}
+.bar-row{display:grid;grid-template-columns:9.5rem 1fr 4.2rem;align-items:center;gap:.6rem;font-size:.95rem}
+.track{position:relative;height:1.15rem;background:#edf1f3;border-radius:.2rem}
+.track i{position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:#aab6bd}
+.track span{position:absolute;top:0;height:100%;border-radius:.2rem}
+.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 .graphwrap{flex:1;min-height:0}
 .graphwrap svg{width:100%;height:100%}
 .gnode{cursor:pointer}
-/* memo */
-#v2{grid-template-columns:250px 1fr 290px;grid-template-rows:1fr}
-.q{border:1px solid var(--line);border-radius:6px;padding:9px 10px;margin-bottom:6px;cursor:pointer;background:#fff}
-.q.on{border-color:var(--blue);box-shadow:inset 3px 0 0 var(--blue)}
-.q .t{font-weight:600;font-size:12.5px}
-.q .d{font-size:11px;color:var(--muted);margin-top:3px;display:flex;justify-content:space-between}
-.chip{font-size:10.5px;padding:1px 7px;border-radius:9px;background:#e8f4fa;color:var(--blue);font-weight:500}
-.chip.g{background:#e3f4ec;color:var(--pos)}
-.memo-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
-.memo-head h2{font:600 19px var(--serif);color:var(--navy)}
-.memo-head .facts{font-size:11.5px;color:var(--muted);margin-top:3px}
-.rec{background:var(--navy);color:#fff;border-radius:8px;padding:10px 14px;min-width:220px}
-.rec .l{font-size:10.5px;color:var(--sky);text-transform:uppercase;letter-spacing:.06em}
-.rec .v{font:600 20px var(--serif)}
-.rec .s{font-size:11.5px;color:#cfe3ea}
-.memo-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;min-height:0}
-table{width:100%;border-collapse:collapse;font-size:12px}
-td,th{padding:5px 4px;border-bottom:1px solid var(--line);text-align:left}
-th{font-size:10.5px;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.04em}
-.src{font-size:10px;color:var(--muted);background:#f0f3f5;border-radius:3px;padding:1px 5px;white-space:nowrap}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
-.meter{display:grid;grid-template-columns:100px 1fr 34px;gap:8px;align-items:center;font-size:12px;margin:5px 0}
-.meter .m{height:7px;background:#eef1f3;border-radius:4px;overflow:hidden}
-.meter .m span{display:block;height:100%;border-radius:4px}
-.flip{background:#fff7e6;border:1px solid #f2dca9;border-radius:6px;padding:8px 10px;font-size:12px;margin-top:6px}
-.prec{font-size:12px;padding:6px 0;border-bottom:1px solid var(--line)}
+.actions{grid-column:2/4;display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:.8rem}
+.recbox{background:var(--navy);color:#fff;border-radius:.6rem;padding:.9rem 1.1rem;display:flex;flex-direction:column;gap:.35rem}
+.recbox .l{font-size:.75rem;color:var(--sky);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.recbox .h{font:600 1.25rem var(--serif);line-height:1.25}
+.recbox .s{font-size:.9rem;color:#cfe3ea}
+.recbox .s b{color:#fff}
+.act{background:#fff;border:1px solid var(--line);border-radius:.6rem;padding:.75rem .9rem;display:flex;flex-direction:column;gap:.3rem;border-top:4px solid var(--blue)}
+.act .t{font-weight:600;font-size:1rem;line-height:1.25}
+.act .o{font-size:.8rem;color:var(--muted)}
+.act .b{font-size:1.25rem;font-weight:700;color:var(--pos);margin-top:auto}
+.act .b small{font-size:.75rem;font-weight:400;color:var(--muted)}
+.btn{border:0;border-radius:.35rem;padding:.4rem .8rem;font:600 .85rem var(--sans);cursor:pointer;background:var(--blue);color:#fff}
+.btn.ghost{background:#e8f4fa;color:var(--blue)}
+.btn.done{background:var(--pos)}
+.act .btn{align-self:flex-start}
+#v2{grid-template-columns:17rem 1fr 19rem;grid-template-rows:1fr}
+.q{border:1px solid var(--line);border-radius:.45rem;padding:.7rem .8rem;margin-bottom:.5rem;cursor:pointer;background:#fff}
+.q.on{border-color:var(--blue);box-shadow:inset 4px 0 0 var(--blue)}
+.q .t{font-weight:600;font-size:.95rem;line-height:1.3}
+.q .d{font-size:.8rem;color:var(--muted);margin-top:.3rem;display:flex;justify-content:space-between;gap:.4rem;align-items:center}
+.chip{font-size:.75rem;padding:.1rem .55rem;border-radius:1rem;background:#e8f4fa;color:var(--blue);font-weight:600;white-space:nowrap}
+.chip.g{background:#e3f4ec;color:var(--pos)} .chip.a{background:#fff3dc;color:#9a6a08}
+.sum{margin-top:auto;background:#f5f8f9;border-radius:.45rem;padding:.7rem .8rem;display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.sum div{font-size:.75rem;color:var(--muted)} .sum b{display:block;font-size:1.3rem;color:var(--navy)}
+.memo{display:grid;grid-template-rows:auto 1fr auto;gap:.8rem;min-height:0}
+.mhead{display:flex;justify-content:space-between;gap:1rem;align-items:stretch}
+.mhead h2{font:600 1.5rem var(--serif);color:var(--navy);line-height:1.2}
+.mhead .facts{font-size:.9rem;color:var(--muted);margin-top:.3rem}
+.rec{background:var(--navy);color:#fff;border-radius:.6rem;padding:.8rem 1.1rem;min-width:17rem}
+.rec .l{font-size:.75rem;color:var(--sky);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.rec .v{font:600 1.5rem var(--serif);line-height:1.25}
+.rec .s{font-size:.85rem;color:#cfe3ea}
+.mgrid{display:grid;grid-template-columns:1fr 1.15fr;gap:.8rem;min-height:0}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+td,th{padding:.45rem .3rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:.72rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.src{font-size:.72rem;color:var(--muted);background:#eff3f5;border-radius:.2rem;padding:.1rem .4rem;white-space:nowrap}
+.dot{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;margin-right:.35rem}
+.ceo{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.9rem 1rem;display:grid;grid-template-columns:1.4fr 1fr;gap:1rem;border-left:5px solid var(--blue)}
+.ceo ol{padding-left:1.2rem;font-size:.95rem;line-height:1.55}
+.ceo .btns{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
+.flip{background:#fff7e6;border:1px solid #f0d699;border-radius:.45rem;padding:.6rem .8rem;font-size:.92rem;line-height:1.4}
+.meter{display:grid;grid-template-columns:7.5rem 1fr 2.6rem;gap:.6rem;align-items:center;font-size:.9rem}
+.meter .m{height:.55rem;background:#edf1f3;border-radius:1rem;overflow:hidden}
+.meter .m span{display:block;height:100%}
+.prec{font-size:.88rem;padding:.45rem 0;border-bottom:1px solid var(--line);line-height:1.35}
 .prec:last-child{border:0}
-.foot{font-size:10.5px;color:var(--muted);margin-top:auto;padding-top:6px}
 </style>
 </head>
 <body>
@@ -101,72 +113,60 @@ th{font-size:10.5px;color:var(--muted);font-weight:500;text-transform:uppercase;
   <div class="meta"><b>Prepared for The Caravel Group · Office of the Group CEO</b><br>Concept prototype · illustrative data only · <span id="today"></span></div>
 </div>
 
-<!-- ================= VIEW 1: EXPOSURE COCKPIT ================= -->
 <section id="v1" class="view on">
   <div class="card ctrl">
     <h3>Scenario</h3>
     <div class="seg" id="presets"></div>
-    <h3 style="margin-top:4px">Drivers</h3>
-    <div id="sliders"></div>
+    <h3>Market drivers</h3>
+    <div id="sliders" class="fill"></div>
   </div>
-
   <div class="kpis" id="kpis"></div>
-
   <div class="card">
     <h3>Impact by division <small>US$m</small></h3>
-    <div id="divbars"></div>
-    <h3 style="margin-top:14px">Group sensitivity <small>US$m per 1% move</small></h3>
-    <div id="factorbars"></div>
-    <h3 style="margin-top:14px">Top drivers <small>US$m</small></h3>
-    <table id="drivers"></table>
+    <div id="divbars" class="fill" style="flex:.7;margin-bottom:.6rem"></div>
+    <h3>Group sensitivity <small>US$m per 1% move</small></h3>
+    <div id="factorbars" class="fill"></div>
   </div>
-
   <div class="card">
-    <h3>Exposure graph <small id="ginfo">Tap a node to trace paths</small></h3>
+    <h3>Where the exposure comes from <small id="ginfo">Tap a node to trace</small></h3>
     <div class="graphwrap" id="graph"></div>
   </div>
-
-  <div class="strip" id="strip"></div>
+  <div class="actions" id="actions"></div>
 </section>
 
-<!-- ================= VIEW 2: DECISION MEMOS ================= -->
 <section id="v2" class="view">
   <div class="card">
-    <h3>Decision queue</h3>
+    <h3>Decisions awaiting CEO</h3>
     <div id="queue"></div>
-    <div class="foot">Each memo: evidence gathered by agents, numbers computed in code, every figure sourced.</div>
+    <div class="sum" id="qsum"></div>
   </div>
-
-  <div class="card" id="memo"></div>
-
+  <div class="memo" id="memo"></div>
   <div class="card">
-    <h3>Stress test</h3>
+    <h3>Stress test the recommendation</h3>
     <div id="msliders"></div>
-    <div id="flip"></div>
-    <h3 style="margin-top:12px">Evidence confidence</h3>
-    <div id="conf"></div>
-    <h3 style="margin-top:12px">Precedents from decision graph</h3>
+    <div id="flip" style="margin:.3rem 0 .9rem"></div>
+    <h3>Evidence confidence</h3>
+    <div id="conf" class="fill" style="flex:0 0 auto;gap:.45rem;margin-bottom:.9rem"></div>
+    <h3>Precedents</h3>
     <div id="prec"></div>
   </div>
 </section>
 
 <script>
-/* ======================= shared helpers ======================= */
 const fmt=(v,d=1)=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(d);
 const cls=v=>v<0?'neg':v>0?'pos':'';
 document.getElementById('today').textContent=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
   document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===t.dataset.v));
-  if(t.dataset.v==='v1') renderCockpit();
 });
-function bars(el,items,unit=''){
+function bars(el,items){
   const sc=Math.max(1e-9,...items.map(i=>Math.abs(i.v)));
   el.innerHTML=items.map(it=>{const w=Math.abs(it.v)/sc*50,l=it.v<0?50-w:50;
-    return `<div class="bar-row"><span>${it.label}</span><div class="track"><i></i><span style="left:${l}%;width:${w}%;background:${it.v<0?'var(--neg)':'var(--pos)'}"></span></div><span class="num ${cls(it.v)}">${fmt(it.v,it.d??1)}${unit}</span></div>`}).join('');
+    return `<div class="bar-row"><span>${it.label}</span><div class="track"><i></i><span style="left:${l}%;width:${w}%;background:${it.v<0?'var(--neg)':'var(--pos)'}"></span></div><span class="num ${cls(it.v)}">${fmt(it.v,it.d??1)}</span></div>`}).join('');
 }
 
-/* ======================= VIEW 1 model ======================= */
+/* ================= EXPOSURE MODEL (illustrative) ================= */
 const FACTORS=[
   {id:'frt',name:'Dry bulk freight',u:'%',min:-50,max:50,step:5},
   {id:'ore',name:'Iron ore price',u:'%',min:-40,max:40,step:5},
@@ -194,174 +194,202 @@ const PRESETS=[
   {name:'Fuel shock',s:{frt:10,ore:0,coal:5,steel:-2,bunk:35,spr:25}},
   {name:'Credit stress',s:{frt:-10,ore:-5,coal:-5,steel:-3,bunk:-10,spr:150}},
 ];
-let shock={...PRESETS[1].s},preset=1,sel=null;
+let shock={...PRESETS[1].s},preset=1,sel=null;const approved=new Set();
 const F=id=>FACTORS.find(f=>f.id===id),H=id=>HOLD.find(h=>h.id===id);
 const lab=f=>`${shock[f.id]>0?'+':''}${shock[f.id]}${f.u}`;
 const mv=(f,v)=>f==='spr'?v/100:v;
 function calc(){
   const rows=HOLD.map(h=>{let t=0;const p={};for(const[f,b]of Object.entries(h.b)){p[f]=h.exp*b*mv(f,shock[f])/100;t+=p[f]}return{h,t,p}});
+  const R=id=>rows.find(r=>r.h.id===id);
   const byDiv={};DIVS.forEach(d=>byDiv[d.id]=rows.filter(r=>r.h.div===d.id).reduce((a,r)=>a+r.t,0));
   const sens={};FACTORS.forEach(f=>sens[f.id]=HOLD.reduce((a,h)=>a+(h.b[f.id]||0)*h.exp/100*(f.id==='spr'?.1:1),0));
   const con=[];rows.forEach(r=>{for(const[f,v]of Object.entries(r.p))if(Math.abs(v)>.01)con.push({h:r.h,f,v})});con.sort((a,b)=>Math.abs(b.v)-Math.abs(a.v));
-  return{rows,byDiv,sens,con,total:rows.reduce((a,r)=>a+r.t,0)};
+  return{rows,R,byDiv,sens,con,total:rows.reduce((a,r)=>a+r.t,0)};
+}
+function actions(r){
+  const longF=HOLD.filter(h=>(h.b.frt||0)>0).reduce((a,h)=>a+h.exp*h.b.frt/100,0);
+  const hedge=Math.abs(H('R3').exp*H('R3').b.frt/100),add=Math.max(0,.4*longF-hedge);
+  const L=[];
+  if(shock.frt<0) L.push({id:'a1',t:'Raise freight hedge cover to 40%',o:'Resources trading desk · FFA · next 2 weeks',b:add*Math.abs(shock.frt)});
+  if(shock.frt>0) L.push({id:'a1u',t:'Lock in freight: fix Capesizes on 12-month charter',o:'Maritime chartering · this month',b:.5*Math.max(0,r.R('M2').p.frt)});
+  if(shock.spr>0) L.push({id:'a2',t:'Cut credit-book spread duration by 25%',o:'Asset Mgmt CIO · this quarter',b:.25*Math.abs(r.R('A2').t)});
+  if(shock.ore<0) L.push({id:'a3',t:'Hedge 50% of iron ore cargo on SGX swaps',o:'Resources · before next laycan',b:.5*Math.abs(r.R('R1').p.ore||0)});
+  if(shock.ore>0) L.push({id:'a3u',t:'Accelerate iron ore cargo sales at current prices',o:'Resources · this month',b:.3*(r.R('R1').p.ore||0)});
+  if(shock.bunk>0) L.push({id:'a4',t:'Extend bunker hedges by 6 months',o:'Maritime fuel procurement · this month',b:.6*Math.abs(HOLD.reduce((a,h)=>a+Math.min(0,r.R(h.id).p.bunk||0),0))});
+  if(shock.steel<0) L.push({id:'a5',t:'Trim materials equity exposure by 30%',o:'Asset Mgmt · this quarter',b:.3*Math.abs(Math.min(0,r.R('A3').t))});
+  if(shock.coal<0) L.push({id:'a6',t:'Reduce open coal & coke positions by 40%',o:'Resources · next 2 weeks',b:.4*Math.abs(Math.min(0,r.R('R2').p.coal||0))});
+  return L.filter(a=>a.b>.1).sort((a,b)=>b.b-a.b).slice(0,3);
 }
 function controls(){
   const p=document.getElementById('presets');
   p.innerHTML=PRESETS.map((x,i)=>`<button class="${i===preset?'on':''}" data-i="${i}">${x.name}</button>`).join('');
-  p.querySelectorAll('button').forEach(b=>b.onclick=()=>{preset=+b.dataset.i;shock={...PRESETS[preset].s};controls();renderCockpit()});
+  p.querySelectorAll('button').forEach(b=>b.onclick=()=>{preset=+b.dataset.i;shock={...PRESETS[preset].s};approved.clear();controls();cockpit()});
   const s=document.getElementById('sliders');
   s.innerHTML=FACTORS.map(f=>`<div class="sl"><label>${f.name}<b id="l_${f.id}">${lab(f)}</b></label><input type="range" min="${f.min}" max="${f.max}" step="${f.step}" value="${shock[f.id]}" data-f="${f.id}"></div>`).join('');
-  s.querySelectorAll('input').forEach(i=>i.oninput=()=>{shock[i.dataset.f]=+i.value;preset=-1;document.getElementById('l_'+i.dataset.f).textContent=lab(F(i.dataset.f));p.querySelectorAll('button').forEach(b=>b.classList.remove('on'));renderCockpit()});
+  s.querySelectorAll('input').forEach(i=>i.oninput=()=>{shock[i.dataset.f]=+i.value;preset=-1;document.getElementById('l_'+i.dataset.f).textContent=lab(F(i.dataset.f));p.querySelectorAll('button').forEach(b=>b.classList.remove('on'));cockpit()});
 }
-function renderCockpit(){
-  const r=calc(),totExp=HOLD.reduce((a,h)=>a+h.exp,0);
-  const worst=[...r.rows].sort((a,b)=>a.t-b.t)[0];
+function cockpit(){
+  const r=calc(),totExp=HOLD.reduce((a,h)=>a+h.exp,0),worst=[...r.rows].sort((a,b)=>a.t-b.t)[0];
   const longF=HOLD.filter(h=>(h.b.frt||0)>0).reduce((a,h)=>a+h.exp*h.b.frt/100,0);
-  const hedge=Math.abs(H('R3').exp*H('R3').b.frt/100), cover=Math.round(hedge/longF*100);
+  const cover=Math.round(Math.abs(H('R3').exp*H('R3').b.frt/100)/longF*100);
   document.getElementById('kpis').innerHTML=`
-   <div class="kpi"><div class="l">Group P&L impact</div><div class="v ${cls(r.total)}">${fmt(r.total)}m</div><div class="s">US$, current scenario</div></div>
-   <div class="kpi"><div class="l">Impact vs mapped exposure</div><div class="v ${cls(r.total)}">${fmt(r.total/totExp*100,1)}%</div><div class="s">US$${totExp.toLocaleString()}m across 3 divisions</div></div>
+   <div class="kpi" style="border-left-color:${r.total<-50?'var(--neg)':r.total<0?'var(--amber)':'var(--pos)'}"><div class="l">Group P&L impact</div><div class="v ${cls(r.total)}">${fmt(r.total)}m</div><div class="s">US$, this scenario</div></div>
+   <div class="kpi"><div class="l">Impact vs mapped exposure</div><div class="v ${cls(r.total)}">${fmt(r.total/totExp*100)}%</div><div class="s">US$${totExp.toLocaleString()}m across 3 divisions</div></div>
    <div class="kpi"><div class="l">Largest single hit</div><div class="v ${cls(worst.t)}">${fmt(worst.t)}m</div><div class="s">${worst.h.name}</div></div>
-   <div class="kpi" style="border-top-color:${cover<25?'var(--amber)':'var(--pos)'}"><div class="l">Freight hedge cover</div><div class="v">${cover}%</div><div class="s">of group long-freight exposure</div></div>`;
+   <div class="kpi" style="border-left-color:${cover<25?'var(--amber)':'var(--pos)'}"><div class="l">Freight hedge cover</div><div class="v">${cover}%</div><div class="s">of group long-freight exposure</div></div>`;
   bars(document.getElementById('divbars'),DIVS.map(d=>({label:d.name,v:r.byDiv[d.id]})));
   bars(document.getElementById('factorbars'),FACTORS.map(f=>({label:f.name+(f.id==='spr'?' /10bp':''),v:r.sens[f.id],d:2})));
-  document.getElementById('drivers').innerHTML=r.con.slice(0,5).map(c=>`<tr><td>${c.h.name}</td><td style="color:var(--muted)">${F(c.f).name}</td><td class="num ${cls(c.v)}">${fmt(c.v)}</td></tr>`).join('');
-  const top=r.con[0];
-  document.getElementById('strip').innerHTML=
-    `<span class="pill">Insight</span><span style="flex:1">Group is <b>net long dry bulk freight across Maritime and Asset Mgmt</b> (${fmt(r.sens.frt,2)}m per 1%); hedge covers only ${cover}%.${top?` Main driver: ${top.h.name} via ${F(top.f).name.toLowerCase()} (${fmt(top.v)}m).`:''}</span>`+
-    (Math.abs(r.total)>50?`<span class="pill alert">Above US$50m review threshold</span>`:`<span class="pill">Within tolerance</span>`);
+  const A=actions(r),tot=A.reduce((a,x)=>a+x.b,0),appr=A.filter(a=>approved.has(a.id)).reduce((a,x)=>a+x.b,0);
+  let head,sub;
+  if(r.total<-50){head='Reduce concentration in the dry bulk cycle';sub=`Loss of <b>${fmt(r.total)}m</b> exceeds the US$50m threshold. The actions shown cut it by <b>US$${tot.toFixed(1)}m</b> to <b>${fmt(r.total+tot)}m</b>.`}
+  else if(r.total<0){head='Within tolerance — pre-approve protection';sub=`Loss of <b>${fmt(r.total)}m</b> is under the US$50m threshold. Pre-approve the actions to trigger if the move deepens.`}
+  else if(r.total>0){head='Upside scenario — lock in gains';sub=`Group gains <b>${fmt(r.total)}m</b>. Secure part of it now before the cycle turns.`}
+  else {head='No market move applied';sub='Choose a scenario or move a driver to see the group impact and recommended actions.'}
+  if(appr>0) sub+=`<br><span style="color:var(--sky)">Approved: US$${appr.toFixed(1)}m ${r.total<0?'protected':'secured'}.</span>`;
+  const cards=A.map(a=>`<div class="act"><div class="t">${a.t}</div><div class="o">${a.o}</div><div class="b">US$${a.b.toFixed(1)}m <small>${r.total<0?'loss avoided':'gain secured'}</small></div><button class="btn ${approved.has(a.id)?'done':''}" data-a="${a.id}">${approved.has(a.id)?'Approved ✓':'Approve'}</button></div>`);
+  while(cards.length<3)cards.push(`<div class="act" style="border-top-color:var(--line)"><div class="t" style="color:var(--muted)">No further action</div><div class="o">Remaining exposures are within limits.</div></div>`);
+  document.getElementById('actions').innerHTML=`<div class="recbox"><div class="l">Recommendation to CEO</div><div class="h">${head}</div><div class="s">${sub}</div></div>`+cards.join('');
+  document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const id=b.dataset.a;approved.has(id)?approved.delete(id):approved.add(id);cockpit()});
   graph(r);
 }
 function graph(r){
-  const W=760,Hh=430,xD=70,xH=380,xF=665,n=HOLD.length,top=26,step=(Hh-2*top)/(n-1);
-  const hY=i=>top+i*step, fY=j=>top+j*((Hh-2*top)/(FACTORS.length-1));
+  const W=660,Hh=520,xD=62,xH=325,xF=575,n=HOLD.length,top=30,step=(Hh-2*top)/(n-1);
+  const hY=i=>top+i*step,fY=j=>top+j*((Hh-2*top)/(FACTORS.length-1));
   const dY=id=>{const ix=HOLD.map((h,i)=>h.div===id?i:-1).filter(i=>i>=0);return(hY(ix[0])+hY(ix[ix.length-1]))/2};
   const mx=Math.max(...HOLD.flatMap(h=>Object.values(h.b).map(b=>Math.abs(h.exp*b))));
   const onE=(h,f)=>!sel||(sel.t==='f'&&sel.id===f)||(sel.t==='h'&&sel.id===h);
   const onH=h=>!sel||(sel.t==='h'&&sel.id===h)||(sel.t==='f'&&H(h).b[sel.id]!==undefined);
   const onF=f=>!sel||(sel.t==='f'&&sel.id===f)||(sel.t==='h'&&H(sel.id).b[f]!==undefined);
   let s=`<svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="xMidYMid meet">`;
-  HOLD.forEach((h,i)=>s+=`<path d="M${xD+58},${dY(h.div)} C${xD+170},${dY(h.div)} ${xH-170},${hY(i)} ${xH-82},${hY(i)}" fill="none" stroke="#c9d3d8" stroke-width="1.6" opacity="${onH(h.id)?1:.2}"/>`);
+  HOLD.forEach((h,i)=>s+=`<path d="M${xD+54},${dY(h.div)} C${xD+140},${dY(h.div)} ${xH-150},${hY(i)} ${xH-82},${hY(i)}" fill="none" stroke="#c4cfd5" stroke-width="2" opacity="${onH(h.id)?1:.2}"/>`);
   HOLD.forEach((h,i)=>FACTORS.forEach((f,j)=>{const b=h.b[f.id];if(b===undefined)return;
-    s+=`<path d="M${xH+82},${hY(i)} C${xH+180},${hY(i)} ${xF-180},${fY(j)} ${xF-70},${fY(j)}" fill="none" stroke="${b<0?'#c8413a':'#1f8a5b'}" stroke-width="${1+8*Math.abs(h.exp*b)/mx}" opacity="${onE(h.id,f.id)?.7:.06}"/>`}));
-  DIVS.forEach(d=>s+=`<rect x="${xD-58}" y="${dY(d.id)-15}" width="116" height="30" rx="15" fill="#002837"/><text x="${xD}" y="${dY(d.id)+4}" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">${d.name}</text>`);
+    s+=`<path d="M${xH+82},${hY(i)} C${xH+150},${hY(i)} ${xF-140},${fY(j)} ${xF-72},${fY(j)}" fill="none" stroke="${b<0?'#c8413a':'#1f8a5b'}" stroke-width="${1.2+9*Math.abs(h.exp*b)/mx}" opacity="${onE(h.id,f.id)?.7:.06}"/>`}));
+  DIVS.forEach(d=>s+=`<rect x="${xD-58}" y="${dY(d.id)-18}" width="116" height="36" rx="18" fill="#002837"/><text x="${xD}" y="${dY(d.id)+5}" text-anchor="middle" fill="#fff" font-size="14" font-weight="600">${d.name}</text>`);
   HOLD.forEach((h,i)=>{const t=r.rows.find(x=>x.h.id===h.id).t,on=sel&&sel.id===h.id;
-    s+=`<g class="gnode" data-t="h" data-id="${h.id}" opacity="${onH(h.id)?1:.3}"><rect x="${xH-82}" y="${hY(i)-16}" width="164" height="32" rx="5" fill="#fff" stroke="${on?'#037db3':'#c9d3d8'}" stroke-width="${on?2.2:1}"/>
-    <text x="${xH}" y="${hY(i)-2}" text-anchor="middle" font-size="11.5" fill="#1d2a31">${h.name}</text><text x="${xH}" y="${hY(i)+11}" text-anchor="middle" font-size="10" fill="${t<0?'#c8413a':t>0?'#1f8a5b':'#6b7a82'}">US$${h.exp}m · ${fmt(t)}m</text></g>`});
+    s+=`<g class="gnode" data-t="h" data-id="${h.id}" opacity="${onH(h.id)?1:.3}"><rect x="${xH-82}" y="${hY(i)-21}" width="164" height="42" rx="6" fill="#fff" stroke="${on?'#037db3':'#c4cfd5'}" stroke-width="${on?2.5:1.2}"/>
+    <text x="${xH}" y="${hY(i)-3}" text-anchor="middle" font-size="13" fill="#14232b">${h.name}</text><text x="${xH}" y="${hY(i)+14}" text-anchor="middle" font-size="12" font-weight="600" fill="${t<0?'#c8413a':t>0?'#1f8a5b':'#5f707a'}">${fmt(t)}m</text></g>`});
   FACTORS.forEach((f,j)=>{const on=sel&&sel.id===f.id;
-    s+=`<g class="gnode" data-t="f" data-id="${f.id}" opacity="${onF(f.id)?1:.3}"><rect x="${xF-70}" y="${fY(j)-16}" width="140" height="32" rx="16" fill="${on?'#037db3':'#e8f4fa'}" stroke="#9fc9dc"/>
-    <text x="${xF}" y="${fY(j)-2}" text-anchor="middle" font-size="11.5" font-weight="600" fill="${on?'#fff':'#002837'}">${f.name}</text><text x="${xF}" y="${fY(j)+11}" text-anchor="middle" font-size="10" fill="${on?'#fff':'#6b7a82'}">${lab(f)}</text></g>`});
+    s+=`<g class="gnode" data-t="f" data-id="${f.id}" opacity="${onF(f.id)?1:.3}"><rect x="${xF-72}" y="${fY(j)-21}" width="144" height="42" rx="21" fill="${on?'#037db3':'#e6f3f9'}" stroke="#9fc9dc"/>
+    <text x="${xF}" y="${fY(j)-3}" text-anchor="middle" font-size="13" font-weight="600" fill="${on?'#fff':'#002837'}">${f.name}</text><text x="${xF}" y="${fY(j)+14}" text-anchor="middle" font-size="12" fill="${on?'#fff':'#5f707a'}">${lab(f)}</text></g>`});
   s+='</svg>';
   const g=document.getElementById('graph');g.innerHTML=s;
   g.querySelectorAll('.gnode').forEach(n=>n.onclick=()=>{sel=sel&&sel.id===n.dataset.id?null:{t:n.dataset.t,id:n.dataset.id};graph(calc())});
   const gi=document.getElementById('ginfo');
-  if(!sel)gi.textContent='Tap a node to trace paths';
+  if(!sel)gi.textContent='Tap a node to trace';
   else if(sel.t==='f'){const l=r.con.filter(c=>c.f===sel.id),v=l.reduce((a,c)=>a+c.v,0);gi.innerHTML=`${F(sel.id).name}: ${l.length} holdings · <b class="${cls(v)}">${fmt(v)}m</b>`}
   else{const t=r.rows.find(x=>x.h.id===sel.id).t;gi.innerHTML=`${H(sel.id).name}: <b class="${cls(t)}">${fmt(t)}m</b>`}
 }
 
-/* ======================= VIEW 2: decision memos ======================= */
-// Shared stress-test drivers
+/* ================= DECISION MEMOS ================= */
 const MS=[
-  {id:'frt',name:'Freight outlook vs curve',u:'%',min:-40,max:40,step:5,v:0},
-  {id:'bunk',name:'Bunker price',u:'%',min:-30,max:50,step:5,v:0},
-  {id:'co2',name:'Carbon price (EU ETS)',u:' €/t',min:40,max:160,step:10,v:80},
-  {id:'dr',name:'Discount rate',u:'%',min:6,max:14,step:1,v:9},
+  {id:'frt',name:'Freight vs forward curve',min:-40,max:40,step:5,v:0},
+  {id:'bunk',name:'Bunker price',min:-30,max:50,step:5,v:0},
+  {id:'co2',name:'Carbon price (EU ETS)',min:40,max:160,step:10,v:80},
+  {id:'dr',name:'Discount rate',min:6,max:14,step:1,v:9},
 ];
 const ms=()=>Object.fromEntries(MS.map(m=>[m.id,m.v]));
 const npv=(cf,yrs,dr,term=0)=>{let v=0;for(let t=1;t<=yrs;t++)v+=cf/Math.pow(1+dr/100,t);return v+term/Math.pow(1+dr/100,yrs)};
-
 const DEC=[
- {id:'d1',title:'MV Pacific Ridge — retrofit, keep, sell or scrap',short:'Supramax · retrofit vs scrap',stake:'US$13.4m',status:'Ready',
-  facts:'Supramax 58k dwt · built 2012 · 9,800 LDT · CII rating D · Special survey due Q3',
-  options(s){
-    const tce=13200*(1+s.frt/100), fuel=5200*(1+s.bunk/100), opex=6100, days=350;
-    const co2=4100*s.co2/1e6;                                   // t CO2/yr x EUR/t -> US$m (approx.)
-    const keepCF=((tce-opex)*days)/1e6-co2;
-    const retCF=((tce+fuel*0.18-opex)*days)/1e6-co2*0.78;       // eco premium from 18% fuel saving
-    const scrap=9800*470/1e6;
-    return[
-      {name:'Retrofit + keep 8 yrs',v:npv(retCF,8,s.dr,scrap)-2.6},
-      {name:'Keep as-is 5 yrs',v:npv(keepCF,5,s.dr,scrap)-0.9},
-      {name:'Sell now',v:13.4*(1+s.frt/250)},
-      {name:'Scrap now',v:scrap},
-    ]},
-  assumptions:s=>[
-    ['Time-charter earnings',`US$${Math.round(13200*(1+s.frt/100)).toLocaleString()}/day`,'Clarksons SIN · FFA curve',.85],
-    ['Opex',`US$6,100/day`,'Fleet ERP · 3-yr actuals',.95],
-    ['Fuel saving premium',`US$${Math.round(5200*(1+s.bunk/100)*0.18).toLocaleString()}/day`,'Bloomberg bunker · ERP consumption',.8],
-    ['Retrofit capex / fuel saving','US$2.6m / 18%','Yard quote · class survey',.6],
+ {id:'d1',title:'MV Pacific Ridge — retrofit, keep, sell or scrap',short:'Supramax',stake:13.4,status:'Ready',
+  facts:'Supramax 58k dwt · built 2012 · 9,800 LDT · CII rating D · special survey due Q3',
+  options(s){const tce=13200*(1+s.frt/100),fuel=5200*(1+s.bunk/100),opex=6100,days=350,co2=4100*s.co2/1e6,scrap=9800*470/1e6;
+    return[{name:'Retrofit + keep 8 yrs',v:npv(((tce+fuel*.18-opex)*days)/1e6-co2*.78,8,s.dr,scrap)-2.6},
+      {name:'Keep as-is 5 yrs',v:npv(((tce-opex)*days)/1e6-co2,5,s.dr,scrap)-.9},
+      {name:'Sell now',v:13.4*(1+s.frt/250)},{name:'Scrap now',v:scrap}]},
+  assumptions:s=>[['Time-charter earnings',`US$${Math.round(13200*(1+s.frt/100)).toLocaleString()}/day`,'Clarksons · FFA curve',.85],
+    ['Operating cost','US$6,100/day','Fleet ERP · 3-yr actuals',.95],
+    ['Fuel-saving premium',`US$${Math.round(5200*(1+s.bunk/100)*.18).toLocaleString()}/day`,'Bunker prices · ERP consumption',.8],
+    ['Retrofit cost / saving','US$2.6m / 18%','Yard quote · class survey',.6],
     ['Carbon cost',`€${s.co2}/t · 4,100 t/yr`,'EU ETS · MRV data',.7],
-    ['Resale / demolition','US$13.4m / US$470/LDT','Clarksons S&P · demo index',.75]],
-  conf:[['Market data',.85],['Vessel history',.95],['Retrofit case',.6],['Regulatory',.7]],
-  prec:['2024 · MV Coral Bay (sister) — retrofitted; actual fuel saving 16% vs 18% assumed','2023 · MV Ash Point — sold at US$13.1m; market +9% within 12 months'],
-  flipKey:'frt'},
- {id:'d2',title:'Charter-in Capesize — 12 months vs stay on spot',short:'Capesize · 12-month period',stake:'US$9.1m',status:'Draft',
+    ['Resale / demolition','US$13.4m / US$470/LDT','S&P market · demo index',.75]],
+  risk:'Fuel saving below 15%, or freight below the forward curve.',
+  steps:{'Retrofit + keep 8 yrs':['Approve US$2.6m capex; reserve yard slot in Q2','Combine drydock with the Q3 special survey','Buy EU ETS allowances for 2027 at today\'s price'],
+    'Sell now':['Mandate 2 sale & purchase brokers; floor price US$13.0m','Deliver after the current charter ends','Redeploy proceeds to fleet renewal'],
+    'Keep as-is 5 yrs':['Defer capex; review again in 12 months','Budget carbon cost of ~US$0.3m a year'],
+    'Scrap now':['Tender to green-recycling yards','Move crew to sister vessels']},
+  conf:[['Market data',.85],['Vessel history',.95],['Retrofit case',.6],['Regulation',.7]],
+  prec:['<b>2024 · MV Coral Bay</b> (sister) — retrofitted; fuel saving 16% vs 18% assumed','<b>2023 · MV Ash Point</b> — sold US$13.1m; market rose 9% in 12 months']},
+ {id:'d2',title:'Charter-in Capesize — 12 months vs stay on spot',short:'Capesize',stake:9.1,status:'Draft',
   facts:'Offered at US$24,500/day · 12 months · delivery Singapore · cargo cover 55%',
-  options(s){
-    const spot=23800*(1+s.frt/100), hire=24500, cover=.55;
-    const tc=((spot*1.04-hire)*360)/1e6 + cover*0.6;   // reliability premium on covered cargo
-    return[{name:'Charter-in 12 months',v:tc},{name:'Stay on spot / voyage basis',v:0.15*(1+s.frt/100)}]},
-  assumptions:s=>[
-    ['Expected spot rate',`US$${Math.round(23800*(1+s.frt/100)).toLocaleString()}/day`,'FFA curve · Clarksons',.8],
-    ['Period hire','US$24,500/day','Broker offer',.98],
-    ['Cargo cover','55%','Trading cargo book',.9],
-    ['Reliability premium','US$0.6m','Demurrage history',.6]],
+  options(s){const spot=23800*(1+s.frt/100);return[{name:'Charter-in 12 months',v:((spot*1.04-24500)*360)/1e6+.33},{name:'Stay on spot',v:.15*(1+s.frt/100)}]},
+  assumptions:s=>[['Expected spot rate',`US$${Math.round(23800*(1+s.frt/100)).toLocaleString()}/day`,'FFA curve · Clarksons',.8],
+    ['Period hire','US$24,500/day','Broker offer',.98],['Cargo cover','55%','Trading cargo book',.9],['Reliability premium','US$0.6m','Demurrage history',.6]],
+  risk:'Spot rates below hire for 4+ months.',
+  steps:{'Charter-in 12 months':['Counter at US$24,000/day; accept up to US$24,500','Hedge 50% of hire with 12-month FFA','Allocate to Q1 iron ore cargoes'],
+    'Stay on spot':['Decline offer; keep relationship with owner','Review again if the forward curve rises 10%']},
   conf:[['Market data',.8],['Cargo book',.9],['Counterparty',.85],['Ops history',.6]],
-  prec:['2025 · 12m Capesize at US$21,000 — +US$1.4m vs spot','2024 · 6m Panamax — −US$0.3m vs spot'],
-  flipKey:'frt'},
- {id:'d3',title:'Iron ore cargo 170kt — commit or decline',short:'Iron ore · CFR Qingdao',stake:'US$17.3m',status:'Ready',
-  facts:'170kt 62% Fe · loading Port Hedland · laycan 12–21 Jan · buyer: Chinese mill',
-  options(s){
-    const sale=101.5, buy=88.0, frt=9.6*(1+s.frt/100)*(1+s.bunk/400), dem=0.25;
-    return[{name:'Commit',v:(sale-buy-frt)*0.17-dem},{name:'Decline',v:0}]},
-  assumptions:s=>[
-    ['Sale price (CFR)','US$101.5/t','Platts IODEX · contract',.9],
-    ['Purchase (FOB)','US$88.0/t','Supplier offer',.95],
-    ['Freight',`US$${(9.6*(1+s.frt/100)*(1+s.bunk/400)).toFixed(2)}/t`,'Baltic C5 · FFA',.8],
-    ['Demurrage risk','US$0.25m','Port congestion data',.65]],
+  prec:['<b>2025 · 12m Capesize</b> at US$21,000 — +US$1.4m vs spot','<b>2024 · 6m Panamax</b> — −US$0.3m vs spot']},
+ {id:'d3',title:'Iron ore cargo 170kt — commit or decline',short:'Iron ore',stake:17.3,status:'Ready',
+  facts:'170kt 62% Fe · Port Hedland → Qingdao · laycan 12–21 Jan · buyer: Chinese mill',
+  options(s){const f=9.6*(1+s.frt/100)*(1+s.bunk/400);return[{name:'Commit',v:(101.5-88-f)*.17-.25},{name:'Decline',v:0}]},
+  assumptions:s=>[['Sale price (CFR)','US$101.5/t','Platts IODEX · contract',.9],['Purchase (FOB)','US$88.0/t','Supplier offer',.95],
+    ['Freight',`US$${(9.6*(1+s.frt/100)*(1+s.bunk/400)).toFixed(2)}/t`,'Baltic C5 · FFA',.8],['Demurrage risk','US$0.25m','Port congestion data',.65]],
+  risk:'Freight spike during laycan; payment delay.',
+  steps:{'Commit':['Sign with mill; require letter of credit','Fix freight now — hedge with C5 FFA','Monitor Qingdao congestion daily'],
+    'Decline':['Notify supplier; keep option on the February cargo']},
   conf:[['Prices',.9],['Freight',.8],['Counterparty',.75],['Port risk',.65]],
-  prec:['2025 · 165kt same route — margin US$2.9/t vs US$3.4/t planned','2025 · declined 150kt — freight spiked 22% in laycan'],
-  flipKey:'frt'},
+  prec:['<b>2025 · 165kt</b> same route — margin US$2.9/t vs US$3.4/t planned','<b>2025 · declined 150kt</b> — freight spiked 22% in laycan']},
+ {id:'d4',title:'Newbuild fuel choice — LNG vs methanol dual-fuel',short:'2 × Kamsarmax',stake:74.0,status:'Draft',
+  facts:'2 × 82k dwt Kamsarmax · delivery 2029 · 20-yr life · yard premium LNG US$4.0m, methanol US$3.2m per ship',
+  options(s){const c=s.co2/80,b=1+s.bunk/100;return[{name:'Methanol dual-fuel',v:2*(-3.2+npv(.55*c+.15*b,15,s.dr))},{name:'LNG dual-fuel',v:2*(-4.0+npv(.62*c+.1*b,15,s.dr))},{name:'Conventional fuel',v:2*(npv(-.35*c,15,s.dr))}]},
+  assumptions:s=>[['Yard premium per ship','LNG US$4.0m · MeOH US$3.2m','Yard quotes',.9],['Carbon price',`€${s.co2}/t`,'EU ETS forward',.7],['Green methanol supply','Limited to 2032','Industry outlook',.55],['Charter premium','US$1,500/day','Broker survey',.7]],
+  risk:'Green methanol supply and price; methane slip rules for LNG.',
+  steps:{'Methanol dual-fuel':['Sign LOI with yard; keep LNG option 60 days','Secure 10-year green methanol supply MoU','Pre-market ships to charterers with green premium'],
+    'LNG dual-fuel':['Sign LOI with yard','Confirm bunkering at key ports'],'Conventional fuel':['Defer order 12 months; review regulation']},
+  conf:[['Capex quotes',.9],['Fuel prices',.6],['Regulation',.7],['Charter premium',.7]],
+  prec:['<b>2025 · peer order</b> — 4 methanol Kamsarmaxes at +US$3.4m each','<b>2024 · internal study</b> — LNG cheaper only above €120/t carbon']},
+ {id:'d5',title:'Listed dry bulk stake — add 2% or hold',short:'Strategic stake',stake:42.5,status:'Ready',
+  facts:'Current ~20% · cap 23% under shareholder agreement · board representation',
+  options(s){return[{name:'Hold at current level',v:.5},{name:'Add 2% over 3 months',v:42.5*(.06+s.frt/100*.9)-1.2}]},
+  assumptions:s=>[['Expected freight move',`${s.frt>0?'+':''}${s.frt}% vs curve`,'FFA curve',.75],['Equity beta to freight','0.9','5-yr regression',.8],['Price impact of buying','US$1.2m','Market depth analysis',.7]],
+  risk:'Freight downturn; liquidity of the stock.',
+  steps:{'Add 2% over 3 months':['Instruct broker: max 10% of daily volume','Disclose per listing rules','Stay below 23% cap'],'Hold at current level':['No trading; review at next board cycle']},
+  conf:[['Market data',.85],['Model',.75],['Liquidity',.7],['Regulatory',.9]],
+  prec:['<b>2025 · stake build</b> to 16% — +22% return in 9 months','<b>2026 · paused buying</b> at 20% during freight dip']},
 ];
-let cur=DEC[0];
+let cur=DEC[0];const decided={};
 function memo(){
-  const s=ms(), opts=cur.options(s).map(o=>({...o})).sort((a,b)=>b.v-a.v), best=opts[0], gap=best.v-opts[1].v;
-  document.getElementById('queue').innerHTML=DEC.map(d=>`<div class="q ${d===cur?'on':''}" data-id="${d.id}"><div class="t">${d.title}</div><div class="d"><span>${d.short} · ${d.stake}</span><span class="chip ${d.status==='Ready'?'g':''}">${d.status}</span></div></div>`).join('');
+  const s=ms(),opts=cur.options(s).sort((a,b)=>b.v-a.v),best=opts[0],gap=best.v-opts[1].v,maxV=Math.max(...opts.map(o=>Math.abs(o.v)),.1);
+  document.getElementById('queue').innerHTML=DEC.map(d=>{const st=decided[d.id]||d.status;
+    return `<div class="q ${d===cur?'on':''}" data-id="${d.id}"><div class="t">${d.title}</div><div class="d"><span>${d.short} · US$${d.stake}m at stake</span><span class="chip ${st==='Approved'?'g':st==='Ready'?'':'a'}">${st}</span></div></div>`}).join('');
   document.querySelectorAll('.q').forEach(q=>q.onclick=()=>{cur=DEC.find(d=>d.id===q.dataset.id);memo()});
-  const maxV=Math.max(...opts.map(o=>Math.abs(o.v)),.1);
+  const tot=DEC.reduce((a,d)=>a+d.stake,0),nA=DEC.filter(d=>decided[d.id]==='Approved').length;
+  document.getElementById('qsum').innerHTML=`<div>Capital at stake<b>US$${tot.toFixed(1)}m</b></div><div>Approved<b>${nA} / ${DEC.length}</b></div><div>Time to memo<b>35 min</b></div><div>Before<b>2–3 days</b></div>`;
+  const steps=cur.steps[best.name]||[];
   document.getElementById('memo').innerHTML=`
-   <div class="memo-head"><div><h2>${cur.title}</h2><div class="facts">${cur.facts}</div></div>
-     <div class="rec"><div class="l">Recommendation</div><div class="v">${best.name}</div><div class="s">NPV US$${best.v.toFixed(1)}m · ${fmt(gap)}m vs next best</div></div></div>
-   <div class="memo-grid">
-     <div class="card" style="padding:10px 12px"><h3>Options — value <small>US$m, NPV</small></h3>
-       ${opts.map(o=>`<div class="bar-row" style="grid-template-columns:150px 1fr 52px"><span>${o.name}</span><div class="track" style="background:#eef1f3"><span style="left:0;width:${Math.max(0,o.v)/maxV*100}%;background:${o===best?'var(--blue)':'#9fc9dc'}"></span></div><span class="num">${o.v.toFixed(1)}</span></div>`).join('')}
-       <h3 style="margin-top:12px">Memo sections</h3>
-       <table><tr><td>Thesis</td><td>${best.name} maximises value under current curve and stress settings.</td></tr>
-       <tr><td>Key risk</td><td>${cur.id==='d1'?'Retrofit fuel saving below 15%; freight below curve.':cur.id==='d2'?'Spot rates fall below hire for more than 4 months.':'Freight spike during laycan; mill payment delay.'}</td></tr>
-       <tr><td>Review</td><td>Outcome tracked in decision graph at 6 and 12 months.</td></tr></table>
-     </div>
-     <div class="card" style="padding:10px 12px"><h3>Key assumptions <small>every figure sourced</small></h3>
-       <table><tr><th>Assumption</th><th>Value</th><th>Source</th></tr>
-       ${cur.assumptions(s).map(a=>`<tr><td><span class="dot" style="background:${a[3]>=.85?'var(--pos)':a[3]>=.7?'var(--amber)':'var(--neg)'}"></span>${a[0]}</td><td>${a[1]}</td><td><span class="src">${a[2]}</span></td></tr>`).join('')}</table>
-     </div>
-   </div>`;
-  // flip point: freight change at which recommendation changes
-  let flipTxt='Recommendation holds across freight −40% to +40%.';
-  for(let d=1;d<=40;d++){for(const sg of[-1,1]){const t={...s,frt:s.frt+sg*d};if(t.frt<-60||t.frt>60)continue;
-    const o=cur.options(t).sort((a,b)=>b.v-a.v)[0];if(o.name!==best.name){flipTxt=`<b>What would change our mind:</b> freight ${sg>0?'up':'down'} ${d}% more → <b>${o.name}</b>.`;d=99;break}}}
-  document.getElementById('flip').innerHTML=`<div class="flip">${flipTxt}</div>`;
+   <div class="card"><div class="mhead"><div><h2>${cur.title}</h2><div class="facts">${cur.facts}</div></div>
+     <div class="rec"><div class="l">Recommendation</div><div class="v">${best.name}</div><div class="s">NPV US$${best.v.toFixed(1)}m · ${fmt(gap)}m vs next best</div></div></div></div>
+   <div class="mgrid">
+     <div class="card"><h3>Options compared <small>NPV, US$m</small></h3>
+       <div class="fill" style="flex:.5;margin:.2rem 0 .8rem;min-height:9rem">${opts.map(o=>`<div class="bar-row" style="grid-template-columns:11rem 1fr 3.5rem"><span style="${o===best?'font-weight:700':''}">${o.name}</span><div class="track"><span style="left:0;width:${Math.max(0,o.v)/maxV*100}%;background:${o===best?'var(--blue)':'#a9d0e0'}"></span></div><span class="num">${o.v.toFixed(1)}</span></div>`).join('')}</div>
+       <h3>Why</h3>
+       <table><tr><td style="width:6rem;color:var(--muted)">Thesis</td><td>${best.name} gives the highest value on today's curve, ${fmt(gap)}m ahead of ${opts[1].name.toLowerCase()}.</td></tr>
+       <tr><td style="color:var(--muted)">Main risk</td><td>${cur.risk}</td></tr>
+       <tr><td style="color:var(--muted)">Review</td><td>Outcome tracked at 6 and 12 months.</td></tr></table></div>
+     <div class="card"><h3>Key assumptions <small>every figure sourced</small></h3>
+       <table style="flex:.6"><tr><th>Assumption</th><th>Value</th><th>Source</th></tr>
+       ${cur.assumptions(s).map(a=>`<tr><td><span class="dot" style="background:${a[3]>=.85?'var(--pos)':a[3]>=.7?'var(--amber)':'var(--neg)'}"></span>${a[0]}</td><td><b>${a[1]}</b></td><td><span class="src">${a[2]}</span></td></tr>`).join('')}</table></div>
+   </div>
+   <div class="ceo"><div><h3 style="font:600 .8rem var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.4rem">CEO action — next steps if approved</h3>
+       <ol>${steps.map(x=>`<li>${x}</li>`).join('')}</ol></div>
+     <div style="display:flex;flex-direction:column;justify-content:center">
+       <div style="font-size:.95rem">Decision: <b>${best.name}</b></div>
+       <div class="btns"><button class="btn ${decided[cur.id]==='Approved'?'done':''}" data-d="Approved">${decided[cur.id]==='Approved'?'Approved ✓':'Approve'}</button>
+       <button class="btn ghost" data-d="More evidence">Request evidence</button><button class="btn ghost" data-d="Deferred">Defer</button></div></div></div>`;
+  document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{decided[cur.id]=b.dataset.d;memo()});
+  let flip='Recommendation holds across freight −40% to +40%.';
+  outer:for(let d=1;d<=40;d++)for(const g of[-1,1]){const t={...s,frt:s.frt+g*d};const o=cur.options(t).sort((a,b)=>b.v-a.v)[0];
+    if(o.name!==best.name){flip=`<b>What would change our mind:</b> freight ${g>0?'up':'down'} ${d}% from here → <b>${o.name}</b>.`;break outer}}
+  document.getElementById('flip').innerHTML=`<div class="flip">${flip}</div>`;
   document.getElementById('conf').innerHTML=cur.conf.map(c=>`<div class="meter"><span>${c[0]}</span><div class="m"><span style="width:${c[1]*100}%;background:${c[1]>=.85?'var(--pos)':c[1]>=.7?'var(--amber)':'var(--neg)'}"></span></div><span class="num">${Math.round(c[1]*100)}%</span></div>`).join('');
   document.getElementById('prec').innerHTML=cur.prec.map(p=>`<div class="prec">${p}</div>`).join('');
 }
 function msliders(){
-  const el=document.getElementById('msliders');
-  el.innerHTML=MS.map(m=>`<div class="sl"><label>${m.name}<b id="ml_${m.id}">${m.id==='co2'?'€'+m.v+'/t':(m.v>0&&m.id!=='dr'?'+':'')+m.v+m.u}</b></label><input type="range" min="${m.min}" max="${m.max}" step="${m.step}" value="${m.v}" data-m="${m.id}"></div>`).join('');
-  el.querySelectorAll('input').forEach(i=>i.oninput=()=>{const m=MS.find(x=>x.id===i.dataset.m);m.v=+i.value;
-    document.getElementById('ml_'+m.id).textContent=m.id==='co2'?'€'+m.v+'/t':(m.v>0&&m.id!=='dr'?'+':'')+m.v+m.u;memo()});
+  const el=document.getElementById('msliders'),L=m=>m.id==='co2'?`€${m.v}/t`:m.id==='dr'?`${m.v}%`:`${m.v>0?'+':''}${m.v}%`;
+  el.innerHTML=MS.map(m=>`<div class="sl"><label>${m.name}<b id="ml_${m.id}">${L(m)}</b></label><input type="range" min="${m.min}" max="${m.max}" step="${m.step}" value="${m.v}" data-m="${m.id}"></div>`).join('');
+  el.querySelectorAll('input').forEach(i=>i.oninput=()=>{const m=MS.find(x=>x.id===i.dataset.m);m.v=+i.value;document.getElementById('ml_'+m.id).textContent=L(m);memo()});
 }
-
-controls();renderCockpit();msliders();memo();
+controls();cockpit();msliders();memo();
 </script>
 </body>
 </html>
